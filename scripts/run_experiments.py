@@ -31,8 +31,16 @@ from yian_audio import (
     load_audio,
 )
 
-# 兼容 Windows 中文字体，避免中文方块乱码
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+# 兼容 Windows / macOS / Linux 中文字体，避免中文方块乱码
+plt.rcParams["font.sans-serif"] = [
+    "Microsoft YaHei",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Noto Sans CJK SC",
+    "WenQuanYi Micro Hei",
+    "SimHei",
+    "DejaVu Sans",
+]
 plt.rcParams["axes.unicode_minus"] = False
 
 

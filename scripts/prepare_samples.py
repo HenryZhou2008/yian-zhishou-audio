@@ -252,14 +252,31 @@ def fetch_open_source_samples(out_dir: Path) -> list[dict[str, object]]:
     ]
     entries: list[dict[str, object]] = []
     for key, fname, exp_cls, desc, max_sec in candidates:
+        dst = out_dir / fname
         try:
+            if dst.exists():
+                clip = load_audio(dst, target_sr=None)
+                entries.append({
+                    "id": dst.stem,
+                    "path": str(dst),
+                    "source": f"librosa.example('{key}')",
+                    "license": "CC-BY / Public Domain (librosa-data)",
+                    "original_sr": clip.original_sample_rate,
+                    "duration_sec": round(clip.duration_sec, 3),
+                    "expected_class": exp_cls,
+                    "known_snr_db": None,
+                    "description": desc,
+                })
+                print(f"[OK] Reused bundled open-source sample '{key}' -> {dst} (sr={clip.original_sample_rate})")
+                continue
+
             src_path = librosa.example(key)
             clip = load_audio(src_path, target_sr=None)
             max_n = int(clip.original_sample_rate * max_sec)
             seg = clip.samples[:max_n]
-            saved = save_wav(out_dir / fname, seg, clip.original_sample_rate)
+            saved = save_wav(dst, seg, clip.original_sample_rate)
             entries.append({
-                "id": Path(fname).stem,
+                "id": dst.stem,
                 "path": str(saved),
                 "source": f"librosa.example('{key}')",
                 "license": "CC-BY / Public Domain (librosa-data)",
