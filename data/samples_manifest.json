@@ -1,0 +1,85 @@
+{
+  "project": "“颐安智守”大创项目音频组测试样本集",
+  "total_samples": 7,
+  "open_source_count": 2,
+  "synthetic_count": 5,
+  "samples": [
+    {
+      "id": "open_real_speech_libri1",
+      "path": "data/open_source/open_real_speech_libri1.wav",
+      "source": "librosa.example('libri1')",
+      "license": "CC-BY / Public Domain (librosa-data)",
+      "original_sr": 22050,
+      "duration_sec": 4.0,
+      "expected_class": "human_help_call",
+      "known_snr_db": null,
+      "description": "开源真实英文朗读人声片段（LibriSpeech via librosa.example('libri1')，截取前 4.0 秒），用于验证真实人类语音预处理与基频/MFCC 提取。"
+    },
+    {
+      "id": "open_real_harmonic_trumpet",
+      "path": "data/open_source/open_real_harmonic_trumpet.wav",
+      "source": "librosa.example('trumpet')",
+      "license": "CC-BY / Public Domain (librosa-data)",
+      "original_sr": 22050,
+      "duration_sec": 4.0,
+      "expected_class": "interference_tv_pet",
+      "known_snr_db": null,
+      "description": "开源真实非人声乐器片段（librosa.example('trumpet')，截取前 4.0 秒），模拟电视音乐/管乐背景音，用于真实环境音特征对比。"
+    },
+    {
+      "id": "sim_elderly_help_call",
+      "path": "data/synthetic/sim_elderly_help_call.wav",
+      "source": "synthetic_physics",
+      "license": "project-generated",
+      "original_sr": 44100,
+      "duration_sec": 4.0,
+      "expected_class": "human_help_call",
+      "known_snr_db": 12.0,
+      "description": "44.1kHz 拟老人双段呼救人声（基频 165–240 Hz + 共振峰）叠加 12dB 空调底噪，用于验证重采样、降噪与人声特征提取。"
+    },
+    {
+      "id": "sim_fall_impact_then_groan",
+      "path": "data/synthetic/sim_fall_impact_then_groan.wav",
+      "source": "synthetic_physics",
+      "license": "project-generated",
+      "original_sr": 16000,
+      "duration_sec": 4.0,
+      "expected_class": "fall_impact_with_vocal",
+      "known_snr_db": 14.0,
+      "description": "模拟 1.0s 跌倒低频撞击脉冲 + 1.45~2.65s 低沉呼痛呻吟（F0 125–145 Hz），用于验证复合异常声学事件校验。"
+    },
+    {
+      "id": "sim_heavy_object_drop",
+      "path": "data/synthetic/sim_heavy_object_drop.wav",
+      "source": "synthetic_physics",
+      "license": "project-generated",
+      "original_sr": 16000,
+      "duration_sec": 3.5,
+      "expected_class": "fall_impact",
+      "known_snr_db": 16.0,
+      "description": "模拟纯重物落地瞬态撞击（无后续人声），用于验证“无视觉异常时绝不单独触发误报”机制。"
+    },
+    {
+      "id": "sim_pet_dishes_interference",
+      "path": "data/synthetic/sim_pet_dishes_interference.wav",
+      "source": "synthetic_physics",
+      "license": "project-generated",
+      "original_sr": 16000,
+      "duration_sec": 3.5,
+      "expected_class": "interference_tv_pet",
+      "known_snr_db": 14.0,
+      "description": "模拟宠物高频叫声/餐具碰撞等居家非人声干扰（2.6–5.8 kHz 主导），用于验证干扰过滤。"
+    },
+    {
+      "id": "sim_quiet_nap",
+      "path": "data/synthetic/sim_quiet_nap.wav",
+      "source": "synthetic_physics",
+      "license": "project-generated",
+      "original_sr": 16000,
+      "duration_sec": 3.0,
+      "expected_class": "silence",
+      "known_snr_db": 0.0,
+      "description": "模拟独居老人静谧午睡环境极低底噪，用于验证 VAD 静音跳过率与静息防误判。"
+    }
+  ]
+}

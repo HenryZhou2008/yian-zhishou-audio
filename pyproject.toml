@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yian-audio"
+version = "0.1.0"
+description = "“颐安智守”大创项目音频组：端云协同音频预处理、双后端多维特征提取、居家干扰音过滤与声动辅助校验模块"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pydantic>=2.6.0",
+    "librosa>=0.10.2",
+    "soundfile>=0.12.1",
+    "matplotlib>=3.8.0",
+    "av>=12.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+yian-audio = "yian_audio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -q"

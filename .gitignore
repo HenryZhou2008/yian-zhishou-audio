@@ -1,0 +1,25 @@
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Temporary CLI smoke test runs
+outputs/cli_demo/
+outputs/cli_demo_real/
+outputs/real_test/
+outputs/my_test/
+
+# Intermediate large dashboard JSON (already compiled into interactive_dashboard.html)
+reports/dashboard_data.json
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
